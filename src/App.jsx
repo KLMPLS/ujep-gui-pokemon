@@ -7,6 +7,7 @@ function App() {
     const [selectedPokemon, setSelectedPokemon] = useState(null);
     const [selectedPokemonDetails, setSelectedPokemonDetails] = useState(null);
     const [isLoadingSelectedPokemon, setIsLoadingPokemon] = useState(false);
+    const [favortiesPokemons, setFavoritePokemons] = useState([]);
 
     let pokemons = [];
 
@@ -38,7 +39,7 @@ function App() {
             );
 
             const data = await res.json();
-            console.log("Fetched Pokemon", data);
+            // console.log("Fetched Pokemon", data);
 
             setSelectedPokemonDetails(data);
         } catch (error) {
@@ -48,15 +49,41 @@ function App() {
         }
     };
 
+    const toggleFavorite = (pokemon) => {
+        setFavoritePokemons((prev) => {
+            const exists = prev.find((p) => p.id === pokemon.id);
+
+            if (exists) {
+                return prev.filter((p) => p.id !== pokemon.id);
+            }
+
+            return [...prev, pokemon];
+        });
+    };
+
     return (
         <>
             <button onClick={() => fetchSelectedPokemon(pokemons[5])}>
                 Set Selected Pokemon
             </button>
+
+            <div>
+                <h1>Favorites</h1>
+                <ul>
+                    {favortiesPokemons.map((p) => (
+                        <li key={p.id}>{p.name}</li>
+                    ))}
+                </ul>
+            </div>
+
             {selectedPokemon && (
                 <PokemonModalCard
                     pokemon={selectedPokemonDetails}
                     isLoading={isLoadingSelectedPokemon}
+                    onToggleFavorite={toggleFavorite}
+                    isFavorite={favortiesPokemons.some(
+                        (p) => p.id === selectedPokemonDetails?.id,
+                    )}
                     onClose={() => setSelectedPokemon(null)}
                 />
             )}
