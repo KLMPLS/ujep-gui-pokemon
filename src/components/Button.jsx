@@ -15,7 +15,7 @@ function Button(props){
     `}
     
     >
-        <p className="text-4xl">
+        <p className="text-4xl font-bold">
            {props.text} 
         </p>
     </button>    

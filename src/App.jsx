@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect} from "react";
 import "./App.css";
 import Button from "./components/Button"
 import PokemonDisplay from "./components/PokemonDisplay";
@@ -51,11 +51,10 @@ function App() {
     const [selectedPokemonDetails, setSelectedPokemonDetails] = useState(null);
     const [isLoadingSelectedPokemon, setIsLoadingPokemon] = useState(false);
     const [favortiesPokemons, setFavoritePokemons] = useState([]);
-
-    let pokemons = [];
+    const [pokemons, setPokemons] = useState([])
 
     const fetchAllPokemons = async (
-        url = "https://pokeapi.co/api/v2/pokemon?limit=20",
+        url = "https://pokeapi.co/api/v2/pokemon?limit=24",
     ) => {
         const res = await fetch(url);
         const data = await res.json();
@@ -68,9 +67,12 @@ function App() {
         return details;
     };
 
-    fetchAllPokemons().then((d) => {
-        pokemons = d;
-    });
+    useEffect(() => {
+        fetchAllPokemons().then((d) => {
+            setPokemons(d);
+            console.log(d);
+        });
+    }, []);
 
     const fetchSelectedPokemon = async (pokemon) => {
         setSelectedPokemon(pokemon);
@@ -105,27 +107,17 @@ function App() {
     };
     return (
         <>
-            <div className="bg-blue-300 w-screen h-screen">
+            <div className="bg-blue-300 min-h-screen h-fit pb-4">
                 <div className="grid grid-cols-5 gap-4 p-4">
                     {buttonsDescription.map((buttonDesc)=>{
                         const isSelected = buttonDesc.value === currentScreen;
                         return <Button text={buttonDesc.text} setScreen={setScreen} value={buttonDesc.value} isSelected={isSelected}></Button>
                     })}
                 </div>
-                <PokemonDisplay></PokemonDisplay>
-
-                <button onClick={() => fetchSelectedPokemon(pokemons[5])}>
-                    Set Selected Pokemon
-                </button>
-
-                <div>
-                    <h1>Favorites</h1>
-                    <ul>
-                        {favortiesPokemons.map((p) => (
-                            <li key={p.id}>{p.name}</li>
-                        ))}
-                    </ul>
-                </div>
+                {currentScreen!==10?
+                 <PokemonDisplay pokemons={pokemons} fetchSelectedPokemon={fetchSelectedPokemon}></PokemonDisplay>
+                 :
+                 <PokemonDisplay pokemons={favortiesPokemons} fetchSelectedPokemon={fetchSelectedPokemon}></PokemonDisplay>}
             </div>
 
             {selectedPokemon && (
