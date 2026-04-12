@@ -17,50 +17,48 @@ function App() {
 
     const [selectedPokemon, setSelectedPokemon] = useState(null);
     const [selectedPokemonDetails, setSelectedPokemonDetails] = useState(null);
-    const [isLoadingSelectedPokemon, setIsLoadingPokemon] = useState(false);
-    const [favortiesPokemons, setFavoritePokemons] = useState([]);
     const [pokemons, setPokemons] = useState([]);
+    const [isLoadingPokemons, setIsLoadingPokemons] = useState(false);
+    const [favortiesPokemons, setFavoritePokemons] = useState([]);
 
-    const fetchAllPokemons = async (
-        url = `${POKEMON_API_URL}/pokemon?limit=24`,
-    ) => {
-        const res = await fetch(url);
-        const data = await res.json();
+    const fetchSelectedPokemon = async (pokemonName) => {
+        try {
+            const res = await fetch(
+                `${POKEMON_API_URL}/pokemon/${pokemonName}`,
+            );
+            return await res.json();
+        } catch (error) {
+            console.error(error);
+        }
+    };
 
-        const detailRequests = data.results.map((pokemon) =>
-            fetch(pokemon.url).then((res) => res.json()),
+    const fetchGenerationPokemons = async (generationId) => {
+        setIsLoadingPokemons(true);
+        let genPokemonsNames = [];
+        try {
+            const generationUrl = `${POKEMON_API_URL}generation/${generationId}`;
+            const res = await fetch(generationUrl);
+            const data = await res.json();
+
+            genPokemonsNames = data.pokemon_species.map((e) => e.name);
+        } catch (error) {
+            console.error(error);
+        }
+
+        const pokemonsRequests = genPokemonsNames.map((name) =>
+            fetchSelectedPokemon(name),
         );
-        const details = await Promise.all(detailRequests);
+        setPokemons(await Promise.all(pokemonsRequests));
+        setIsLoadingPokemons(false);
+    };
 
-        return details;
+    const selectPokemon = (pokemon) => {
+        setSelectedPokemon(pokemon);
     };
 
     useEffect(() => {
-        fetchAllPokemons().then((d) => {
-            setPokemons(d);
-            console.log(d);
-        });
+        fetchGenerationPokemons(currentScreen);
     }, [currentScreen]);
-
-    const fetchSelectedPokemon = async (pokemon) => {
-        setSelectedPokemon(pokemon);
-        setIsLoadingPokemon(true);
-
-        try {
-            const res = await fetch(
-                `${POKEMON_API_URL}/pokemon/${pokemon.name}`,
-            );
-
-            const data = await res.json();
-            // console.log("Fetched Pokemon", data);
-
-            setSelectedPokemonDetails(data);
-        } catch (error) {
-            console.error(error);
-        } finally {
-            setIsLoadingPokemon(false);
-        }
-    };
 
     const toggleFavorite = (pokemon) => {
         setFavoritePokemons((prev) => {
@@ -90,15 +88,15 @@ function App() {
                         );
                     })}
                 </div>
-                {currentScreen === SCREEN_VIEWS.GENERATION_I ? (
+                {currentScreen !== SCREEN_VIEWS.FAVORITE_POKEMONS ? (
                     <PokemonDisplay
                         pokemons={pokemons}
-                        fetchSelectedPokemon={fetchSelectedPokemon}
+                        selectPokemon={selectPokemon}
                     ></PokemonDisplay>
                 ) : (
                     <PokemonDisplay
                         pokemons={favortiesPokemons}
-                        fetchSelectedPokemon={fetchSelectedPokemon}
+                        selectPokemon={selectPokemon}
                     ></PokemonDisplay>
                 )}
             </div>
