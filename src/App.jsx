@@ -103,11 +103,10 @@ function App() {
 
             {selectedPokemon && (
                 <PokemonModalCard
-                    pokemon={selectedPokemonDetails}
-                    isLoading={isLoadingSelectedPokemon}
+                    pokemon={selectedPokemon}
                     onToggleFavorite={toggleFavorite}
                     isFavorite={favortiesPokemons.some(
-                        (p) => p.id === selectedPokemonDetails?.id,
+                        (p) => p.id === selectedPokemon?.id,
                     )}
                     onClose={() => setSelectedPokemon(null)}
                 />
