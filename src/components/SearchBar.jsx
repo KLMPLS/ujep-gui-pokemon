@@ -1,16 +1,15 @@
-function SearchBar(props){
+function SearchBar(props) {
+    const handleChange = (event) => {
+        props.setSearchValue(event.target.value);
+    };
 
-  	const handleChange = (event) => {
-    	props.setSearchValue(event.target.value)
- 	};
-
-	return (
-		<div className="bg-gray-100 rounded-3xl p-4 m-3 flex items-center gap-3">
-			<label htmlFor="name-input" className="font-extrabold text-2xl">
-				Search:
-			</label>
-			<input
-				className={`
+    return (
+        <div className="bg-gray-100 rounded-3xl p-4 m-3 flex items-center gap-3">
+            <label htmlFor="name-input" className="font-extrabold text-2xl">
+                Search:
+            </label>
+            <input
+                className={`
 					flex-1
 					p-5
 					rounded-3xl
@@ -23,13 +22,13 @@ function SearchBar(props){
 					focus:ring-0
 					text-2xl
 				`}
-				id="name-input"
-				type="text"
-				value={props.searchValue}
-				onChange={handleChange}
-				placeholder="Pokemon Name"
-			/>
-		</div>
-	);
+                id="name-input"
+                type="text"
+                value={props.searchValue}
+                onChange={handleChange}
+                placeholder="Pokemon Name"
+            />
+        </div>
+    );
 }
-export default SearchBar
+export default SearchBar;
