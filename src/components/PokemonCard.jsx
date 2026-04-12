@@ -15,7 +15,7 @@ function PokemonCard({ pokemon, selectPokemon }) {
                 cursor-pointer
                 transition-transform duration-200 ease-out
                 hover:scale-105
-                hover:bg-lineainea-to-br
+                hover:bg-linear-br
                 hover:from-red-200
                 hover:to-green-400
                 active:bg-emerald-100
@@ -34,7 +34,9 @@ function PokemonCard({ pokemon, selectPokemon }) {
 
             <div className="flex justify-center gap-2">
                 {pokemon.types.map((typeInfo) => {
-                    const typeClass = POKEMON_TYPE_COLORS[typeInfo.type.name] || "bg-slate-200 text-black";
+                    const typeClass =
+                        POKEMON_TYPE_COLORS[typeInfo.type.name] ||
+                        "bg-slate-200 text-black";
                     return (
                         <p
                             key={typeInfo.type.name}
