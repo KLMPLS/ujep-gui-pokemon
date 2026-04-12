@@ -16,7 +16,6 @@ function App() {
     const [currentScreen, setScreen] = useState(SCREEN_VIEWS.GENERATION_I);
 
     const [selectedPokemon, setSelectedPokemon] = useState(null);
-    const [selectedPokemonDetails, setSelectedPokemonDetails] = useState(null);
     const [pokemons, setPokemons] = useState([]);
     const [isLoadingPokemons, setIsLoadingPokemons] = useState(false);
     const [favortiesPokemons, setFavoritePokemons] = useState([]);
@@ -72,7 +71,7 @@ function App() {
         });
     };
     return (
-        <>
+        <main>
             <div className="bg-blue-300 min-h-screen h-fit pb-4">
                 <div className="grid grid-cols-5 gap-4 p-4">
                     {navButtons.map((button) => {
@@ -114,7 +113,7 @@ function App() {
                     onClose={() => setSelectedPokemon(null)}
                 />
             )}
-        </>
+        </main>
     );
 }
 
