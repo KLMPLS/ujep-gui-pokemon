@@ -15,7 +15,7 @@ function PokemonCard({ pokemon, selectPokemon }) {
                 cursor-pointer
                 transition-transform duration-200 ease-out
                 hover:scale-105
-                hover:bg-linear-br
+                hover:bg-linear-to-br
                 hover:from-red-200
                 hover:to-green-400
                 active:bg-emerald-100
