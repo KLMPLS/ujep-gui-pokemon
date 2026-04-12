@@ -1,3 +1,5 @@
+import { POKEMON_TYPE_COLORS } from "../consts/types";
+
 function PokemonCard({ pokemon, selectPokemon }) {
     const artwork = pokemon.sprites.other?.["official-artwork"]?.front_default;
 
@@ -6,14 +8,18 @@ function PokemonCard({ pokemon, selectPokemon }) {
             onClick={() => {
                 selectPokemon(pokemon);
             }}
-            className="flex flex-col justify-between
-             w-96 h-96 p-6
-            bg-emerald-200 
-            rounded-4xl 
-            cursor-pointer
-            hover:bg-emerald-300
-            active:bg-emerald-100
-            "
+            className={`
+                flex flex-col justify-between
+                w-96 h-96 p-6
+                bg-emerald-200 rounded-4xl
+                cursor-pointer
+                transition-transform duration-200 ease-out
+                hover:scale-105
+                hover:bg-lineainea-to-br
+                hover:from-red-200
+                hover:to-green-400
+                active:bg-emerald-100
+            `}
         >
             <img
                 src={artwork}
@@ -26,15 +32,18 @@ function PokemonCard({ pokemon, selectPokemon }) {
                 {pokemon.name}
             </p>
 
-            <div className="flex justify-center">
-                {pokemon.types.map((typeInfo) => (
-                    <p
-                        key={typeInfo.type.name}
-                        className="px-3 text-xl font-bold capitalize"
-                    >
-                        {typeInfo.type.name}
-                    </p>
-                ))}
+            <div className="flex justify-center gap-2">
+                {pokemon.types.map((typeInfo) => {
+                    const typeClass = POKEMON_TYPE_COLORS[typeInfo.type.name] || "bg-slate-200 text-black";
+                    return (
+                        <p
+                            key={typeInfo.type.name}
+                            className={`px-3 text-xl font-bold capitalize rounded-full ${typeClass}`}
+                        >
+                            {typeInfo.type.name}
+                        </p>
+                    );
+                })}
             </div>
         </div>
     );
