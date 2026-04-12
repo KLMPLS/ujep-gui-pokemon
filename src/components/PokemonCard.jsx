@@ -6,7 +6,14 @@ function PokemonCard({ pokemon, selectPokemon }) {
             onClick={() => {
                 selectPokemon(pokemon);
             }}
-            className="flex flex-col justify-between w-96 h-96 p-6 bg-emerald-200 rounded-4xl cursor-pointer"
+            className="flex flex-col justify-between
+             w-96 h-96 p-6
+            bg-emerald-200 
+            rounded-4xl 
+            cursor-pointer
+            hover:bg-emerald-300
+            active:bg-emerald-100
+            "
         >
             <img
                 src={artwork}

@@ -1,11 +1,6 @@
 import PokemonCard from "./PokemonCard";
-function PokemonDisplay({
-    pokemons = [],
-    selectPokemon,
-    isLoading = true,
-    emptyLabel = "No Pokemons",
-}) {
-    if (isLoading) {
+function PokemonDisplay(props) {
+    if (props.isLoading) {
         return (
             <div className="bg-green-100 m-4 p-10 rounded-4xl">
                 <h2 className="text-2xl font-bold">Loading...</h2>
@@ -13,21 +8,29 @@ function PokemonDisplay({
         );
     }
 
-    if (pokemons.length === 0) {
+    function filterPokemons(pokemons) {
+        const query = (props.searchValue ?? "").toLowerCase();
+        return (pokemons || []).filter((pokemon) =>
+            pokemon.name.toLowerCase().includes(query)
+        );
+    }
+
+    const filteredPokemons = filterPokemons(props.pokemons);
+    if (filteredPokemons.length === 0) {
         return (
             <div className="bg-green-100 m-4 p-10 rounded-4xl">
-                <h2 className="text-2xl font-bold">{emptyLabel}</h2>
+                <h2 className="text-2xl font-bold">{props.emptyLabel ?? "No Pokemons Found"}</h2>
             </div>
         );
     }
 
     return (
-        <div className="bg-green-100 m-4  p-4 flex flex-wrap gap-4 justify-evenly  rounded-4xl">
-            {pokemons.map((pokemon) => (
+        <div className="bg-green-100 m-4 p-4 flex flex-wrap gap-4 justify-evenly rounded-4xl">
+            {filteredPokemons.map((pokemon) => (
                 <PokemonCard
                     key={pokemon.id}
                     pokemon={pokemon}
-                    selectPokemon={selectPokemon}
+                    selectPokemon={props.selectPokemon}
                 />
             ))}
         </div>
