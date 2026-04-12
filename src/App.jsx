@@ -1,60 +1,28 @@
-import { useState, useEffect} from "react";
 import "./App.css";
-import Button from "./components/Button"
+
+import { useState, useEffect } from "react";
+
+import Button from "./components/Button";
 import PokemonDisplay from "./components/PokemonDisplay";
 import PokemonModalCard from "./components/PokemonModalCard";
+
+import { SCREEN_VIEWS, NAV_BUTTONS } from "./consts/screens.js";
+
+const POKEMON_API_URL = "https://pokeapi.co/api/v2/";
+
 function App() {
-    const [currentScreen, setScreen] = useState(1);
-    const buttonsDescription =[{
-        value:1,
-        text:"Generation I"
-    },
-    {
-        value:2,
-        text:"Generation II"
-    },
-    {
-        value:3,
-        text:"Generation III"
-    },
-    {
-        value:4,
-        text:"Generation IV"
-    },
-    {
-        value:5,
-        text:"Generation V"
-    },
-    {
-        value:6,
-        text:"Generation VI"
-    },
-    {
-        value:7,
-        text:"Generation VII"
-    },
-    {
-        value:8,
-        text:"Generation VIII"
-    },
-    {
-        value:9,
-        text:"Generation IX"
-    },
-    {
-        value:10,
-        text:"Favorite"
-    }
-    ]
-    
+    const navButtons = NAV_BUTTONS;
+
+    const [currentScreen, setScreen] = useState(SCREEN_VIEWS.GENERATION_I);
+
     const [selectedPokemon, setSelectedPokemon] = useState(null);
     const [selectedPokemonDetails, setSelectedPokemonDetails] = useState(null);
     const [isLoadingSelectedPokemon, setIsLoadingPokemon] = useState(false);
     const [favortiesPokemons, setFavoritePokemons] = useState([]);
-    const [pokemons, setPokemons] = useState([])
+    const [pokemons, setPokemons] = useState([]);
 
     const fetchAllPokemons = async (
-        url = "https://pokeapi.co/api/v2/pokemon?limit=24",
+        url = `${POKEMON_API_URL}/pokemon?limit=24`,
     ) => {
         const res = await fetch(url);
         const data = await res.json();
@@ -72,7 +40,7 @@ function App() {
             setPokemons(d);
             console.log(d);
         });
-    }, []);
+    }, [currentScreen]);
 
     const fetchSelectedPokemon = async (pokemon) => {
         setSelectedPokemon(pokemon);
@@ -80,7 +48,7 @@ function App() {
 
         try {
             const res = await fetch(
-                `https://pokeapi.co/api/v2/pokemon/${pokemon.name}`,
+                `${POKEMON_API_URL}/pokemon/${pokemon.name}`,
             );
 
             const data = await res.json();
@@ -109,15 +77,30 @@ function App() {
         <>
             <div className="bg-blue-300 min-h-screen h-fit pb-4">
                 <div className="grid grid-cols-5 gap-4 p-4">
-                    {buttonsDescription.map((buttonDesc)=>{
-                        const isSelected = buttonDesc.value === currentScreen;
-                        return <Button text={buttonDesc.text} setScreen={setScreen} value={buttonDesc.value} isSelected={isSelected}></Button>
+                    {navButtons.map((button) => {
+                        const isSelected = button.screenKey === currentScreen;
+                        return (
+                            <Button
+                                key={button.screenKey}
+                                text={button.label}
+                                setScreen={setScreen}
+                                value={button.screenKey}
+                                isSelected={isSelected}
+                            ></Button>
+                        );
                     })}
                 </div>
-                {currentScreen!==10?
-                 <PokemonDisplay pokemons={pokemons} fetchSelectedPokemon={fetchSelectedPokemon}></PokemonDisplay>
-                 :
-                 <PokemonDisplay pokemons={favortiesPokemons} fetchSelectedPokemon={fetchSelectedPokemon}></PokemonDisplay>}
+                {currentScreen === SCREEN_VIEWS.GENERATION_I ? (
+                    <PokemonDisplay
+                        pokemons={pokemons}
+                        fetchSelectedPokemon={fetchSelectedPokemon}
+                    ></PokemonDisplay>
+                ) : (
+                    <PokemonDisplay
+                        pokemons={favortiesPokemons}
+                        fetchSelectedPokemon={fetchSelectedPokemon}
+                    ></PokemonDisplay>
+                )}
             </div>
 
             {selectedPokemon && (
