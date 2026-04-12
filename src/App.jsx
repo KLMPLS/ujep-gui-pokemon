@@ -48,7 +48,7 @@ function App() {
         const pokemonsRequests = genPokemonsNames.map((name) =>
             fetchSelectedPokemon(name),
         );
-        setPokemons(await Promise.all(pokemonsRequests));
+        setPokemons((await Promise.all(pokemonsRequests)).filter(Boolean));
         setIsLoadingPokemons(false);
     };
 
@@ -90,11 +90,14 @@ function App() {
                 </div>
                 {currentScreen !== SCREEN_VIEWS.FAVORITE_POKEMONS ? (
                     <PokemonDisplay
+                        isLoading={isLoadingPokemons}
                         pokemons={pokemons}
                         selectPokemon={selectPokemon}
                     ></PokemonDisplay>
                 ) : (
                     <PokemonDisplay
+                        isLoading={false}
+                        emptyLabel="No Favorite Pokemons"
                         pokemons={favortiesPokemons}
                         selectPokemon={selectPokemon}
                     ></PokemonDisplay>
